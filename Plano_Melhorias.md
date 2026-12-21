@@ -1,10 +1,10 @@
 # Plano de Melhorias — Extensão MedidorTokens (Antigravity IDE 2.6.0+)
 
-**Versão atual:** `0.1.4` | **Identificador:** `rogeriocenteno.medidortokens` | **Autor / Mantenedor:** Rogério Centeno (`rogeriocenteno`)  
-**Data de criação do plano:** 28/10/2026 | **Última atualização:** 26/11/2026  
+**Versão atual:** `0.1.5` | **Identificador:** `rogeriocenteno.medidortokens` | **Autor / Mantenedor:** Rogério Centeno (`rogeriocenteno`)  
+**Data de criação do plano:** 28/10/2026 | **Última atualização:** 21/12/2026  
 **Fuso horário padrão do projeto:** `UTC-3` (`America/Sao_Paulo`)  
 **Idioma padrão da interface e documentação:** Português do Brasil (`pt-BR`)  
-**Arquivo-alvo principal:** `./dist_altimeter_corrigido/extension.js` (sincronizado pelo `gerar_pacote.js` com `%USERPROFILE%\.antigravity-ide\extensions\rogeriocenteno.medidortokens-0.1.4\dist\extension.js`)  
+**Arquivo-alvo principal:** `./dist_altimeter_corrigido/extension.js` (sincronizado pelo `gerar_pacote.js` com `%USERPROFILE%\.antigravity-ide\extensions\rogeriocenteno.medidortokens-0.1.5\dist\extension.js`)  
 **Pasta de backups e pacotes do projeto:** `./` (raiz do projeto)  
 **Repositório:** `https://github.com/rogeriocenteno/MedidorTokens` (**PÚBLICO** — branch de trabalho `develop`, releases em `main`)  
 **Open VSX Registry:** `https://open-vsx.org/extension/rogeriocenteno/medidortokens` | **Guia de Publicação:** `./dist_altimeter_corrigido/Pub_OpenVSX.md`
@@ -255,6 +255,16 @@
   2. **Novos Modelos `Gemini 4 Carbon` e `Gemini 4 Hydrogen`:** Registro em `sa` das variantes `Extra`, `High`, `Medium`, `Low` e base para `Gemini 4 Carbon` (paleta índigo `#3730A3`–`#818CF8`, `order: 4.51`–`4.55`) e `Gemini 4 Hydrogen` (paleta teal `#0F766E`–`#5EEAD4`, `order: 4.61`–`4.65`), com normalização completa de slugs em `saSlugMap`.
   3. **Novas Variantes do `Orchestrator`:** Registro de `Orchestrator (Carbon)` (`#4338CA`, `order: 0.6`) e `Orchestrator (Hydrogen)` (`#0D9488`, `order: 0.7`) com seus slugs e fallbacks dedicados em `at()`.
 
+---
+
+### Etapa 17: Novos Modelos (`Gemini 4 Helium`, nomes sem `"4"`, `XHigh`) e Novos Orquestradores (`v0.1.5`)
+- **Status:** ✅ Concluído
+- **Objetivo:** Adicionar suporte completo ao novo modelo **Gemini 4 Helium**, normalizar rótulos sem o dígito `"4"` e variantes `XHigh`, e registrar os novos orquestradores exibidos no Antigravity IDE (`Orchestrator (Helium)`, `Orchestrator (Claude Opus 5.5)` e `Orchestrator (Claude Sonnet 5.5)`).
+- **Implementações (`v0.1.5`):**
+  1. **Novo Modelo `Gemini 4 Helium`:** Registro em `sa` das variantes `Extra`, `High`, `Medium`, `Low` e base com paleta azul-celeste (`#0369A1`–`#38BDF8`, `order: 4.56`–`4.595`), normalização de slugs em `saSlugMap` e inclusão de `helium` na detecção automática do grupo `gemini` em `_autoSyncQuotasFromIDE`.
+  2. **Normalização de Nomes sem `"4"` e `XHigh`:** Mapeamento em `saSlugMap` de variantes sem `"4"` (`Gemini Neon`, `Gemini Carbon`, `Gemini Helium`, `Gemini Hydrogen`) e de sufixos `XHigh` para `(Extra)`.
+  3. **Novos Orquestradores:** Registro de `Orchestrator (Helium)` (`#0284C7`, `order: 0.65`, cota **Gemini Models**), `Orchestrator (Claude Opus 5.5)` (`#EA580C`, `order: 0.8`, cota **Claude & GPT**) e `Orchestrator (Claude Sonnet 5.5)` (`#D97706`, `order: 0.85`, cota **Claude & GPT**), com fallbacks específicos em `at()` antes do fallback genérico de Argon.
+
 
 ---
 
@@ -270,5 +280,5 @@ Ordem seguida na implantação das primeiras etapas (menor para maior impacto vi
 7. **Etapa 7** — Contador na Barra de Status inferior da IDE (`Status Bar`).
 8. **Etapa 8** — Filtro de período (8, 15, 30 dias, Tudo) e exportação CSV na janela de estatísticas.
 
-> **Observação:** Após concluir qualquer etapa, execute `node gerar_pacote.js` na pasta raiz do projeto (`./`) para sincronizar a extensão instalada e atualizar o instalador `medidortokens-0.1.4-agy2.6-fix.vsix`. Depois, versione em `develop` conforme `Git_Rotina_Versionamento.md` e, ao publicar nova versão no Open VSX Registry, siga `./dist_altimeter_corrigido/Pub_OpenVSX.md`.
+> **Observação:** Após concluir qualquer etapa, execute `node gerar_pacote.js` na pasta raiz do projeto (`./`) para sincronizar a extensão instalada e atualizar o instalador `medidortokens-0.1.5-agy2.6-fix.vsix`. Depois, versione em `develop` conforme `Git_Rotina_Versionamento.md` e, ao publicar nova versão no Open VSX Registry, siga `./dist_altimeter_corrigido/Pub_OpenVSX.md`.
 

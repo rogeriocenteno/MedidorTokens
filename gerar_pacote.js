@@ -5,7 +5,7 @@ const zlib = require('zlib');
 
 const targetName = 'medidortokens';
 const targetDisplayName = 'MedidorTokens';
-const targetVersion = '0.1.4';
+const targetVersion = '0.1.5';
 const targetPublisher = 'rogeriocenteno';
 const targetEngine = '^1.80.0';
 const targetKeywords = [
@@ -234,7 +234,7 @@ const extChangelogPath = path.join(extDir, 'changelog.md');
 if (fs.existsSync(extChangelogPath)) {
   const curChangelog = fs.readFileSync(extChangelogPath, 'utf8');
   if (!curChangelog.includes(`## [${targetVersion}]`)) {
-    const newEntry = `## [${targetVersion}] - 26/11/2026\n\n### ✨ Novos Modelos e Unificação de Cotas\n- **Unificação da Cota Argon com Gemini Models:** Modelos \`Gemini 4 Argon\` e \`Orchestrator\` agora compartilham a cota unificada **Gemini Models** (\`5h / 7d\`), removendo o cartão e campos separados de Argon.\n- **Novos Modelos Suportados:** Adicionado suporte completo a \`Gemini 4 Carbon\` (\`Extra\`, \`High\`, \`Medium\`, \`Low\`), \`Gemini 4 Hydrogen\` (\`Extra\`, \`High\`, \`Medium\`, \`Low\`) e variantes \`Orchestrator (Carbon)\` / \`Orchestrator (Hydrogen)\` com cores exclusivas e normalização de slugs.\n\n---\n\n`;
+    const newEntry = `## [${targetVersion}] - 21/12/2026\n\n### ✨ Novos Modelos e Orquestradores\n- **Novo Modelo \`Gemini 4 Helium\`:** Registro completo das variantes \`Extra\`/\`XHigh\`, \`High\`, \`Medium\`, \`Low\` e base em \`sa\` e \`saSlugMap\` com paleta azul-celeste exclusiva e agrupamento em **Gemini Models** (\`5h / 7d\`).\n- **Normalização de Nomes sem \`"4"\` e \`XHigh\`:** Suporte a rótulos sem o dígito \`"4"\` (\`Gemini Neon\`, \`Gemini Carbon\`, \`Gemini Helium\`, \`Gemini Hydrogen\`) e ao sufixo \`XHigh\` mapeado para \`(Extra)\`.\n- **Novos Orquestradores:** Adicionado suporte a \`Orchestrator (Helium)\` (cota **Gemini Models**), \`Orchestrator (Claude Opus 5.5)\` e \`Orchestrator (Claude Sonnet 5.5)\` (cota **Claude & GPT**), além de fallbacks para sufixos de nível em \`at()\`.\n\n---\n\n`;
     const nextChangelog = /(## \[)/.test(curChangelog)
       ? curChangelog.replace(/(## \[)/, newEntry + '$1')
       : newEntry + curChangelog;
@@ -368,7 +368,7 @@ for (const name of fs.readdirSync(extensionsRoot)) {
 }
 
 // Move pacotes .vsix antigos para backup_altimeter_0.0.4/ caso existam na raiz
-for (const oldVsixName of ['altimeter-0.0.6-agy2.6-fix.vsix', 'altimeter-0.1.0-agy2.6-fix.vsix', 'medidortokens-0.1.0-agy2.6-fix.vsix', 'medidortokens-0.1.1-agy2.6-fix.vsix', 'medidortokens-0.1.2-agy2.6-fix.vsix', 'medidortokens-0.1.3-agy2.6-fix.vsix']) {
+for (const oldVsixName of ['altimeter-0.0.6-agy2.6-fix.vsix', 'altimeter-0.1.0-agy2.6-fix.vsix', 'medidortokens-0.1.0-agy2.6-fix.vsix', 'medidortokens-0.1.1-agy2.6-fix.vsix', 'medidortokens-0.1.2-agy2.6-fix.vsix', 'medidortokens-0.1.3-agy2.6-fix.vsix', 'medidortokens-0.1.4-agy2.6-fix.vsix']) {
   const oldVsixPath = path.join(outDir, oldVsixName);
   if (fs.existsSync(oldVsixPath)) {
     const backupDir = path.join(outDir, 'backup_altimeter_0.0.4');
