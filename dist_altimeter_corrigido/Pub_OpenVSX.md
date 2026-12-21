@@ -102,13 +102,13 @@ Commit URL: https://github.com/rogeriocenteno/MedidorTokens/commit/3b6eb42
 
 ### Fase 4 — Publicação via Terminal (CLI `ovsx`) sem Gravar Token em Disco
 
-No Windows PowerShell, a partir da pasta raiz do projeto:
+No Windows PowerShell, **confirme que o terminal está na pasta raiz do projeto** antes de publicar (quando o PowerShell abre como Administrador, o diretório inicial costuma ser `C:\Windows\System32`, causando erro `ENOENT: no such file or directory` ao procurar o `.vsix`).
 
 1. **Opção A — Solicitando o token de forma interativa com `Read-Host` (Recomendada):**
-   > Evita o erro comum de copiar o comando abaixo e sobrescrever o token que estava na área de transferência (`Ctrl+C`).
+   > Evita o erro comum de copiar o comando abaixo e sobrescrever o token que estava na área de transferência (`Ctrl+C`). Se o terminal não estiver na raiz do projeto, substitua `<pasta-do-projeto>` pelo diretório do repositório.
 
 ```powershell
-$tok = (Read-Host "Cole o Token do Open VSX e aperte Enter").Trim(); npx --yes ovsx publish ./medidortokens-0.1.5-agy2.6-fix.vsix -p $tok; Remove-Variable tok -ErrorAction SilentlyContinue
+Set-Location "<pasta-do-projeto>"; $tok = (Read-Host "Cole o Token do Open VSX e aperte Enter").Trim(); npx --yes ovsx publish ./medidortokens-0.1.5-agy2.6-fix.vsix -p $tok; Remove-Variable tok -ErrorAction SilentlyContinue
 ```
 
 2. **Opção B — Publicação direta lendo da área de transferência (apenas se o token já estiver no `Ctrl+C` e você NÃO copiar o comando):**
@@ -165,10 +165,11 @@ gh release view v<VERSAO> --repo rogeriocenteno/MedidorTokens --json tagName,nam
 ```
 6. **Publicar no Open VSX:**
    - Gere ou recupere o token `Publishing only` restrito ao namespace `rogeriocenteno`.
-   - Execute no PowerShell (substituindo `<VERSAO>` pela versão atual, ex.: `0.1.5`):
+   - **Importante:** confirme que o PowerShell está na **pasta raiz do projeto** (evite executar a partir de `C:\Windows\System32`, o que causa `ENOENT` ao procurar o `.vsix`).
+   - Execute no PowerShell (substituindo `<pasta-do-projeto>` e `<VERSAO>` pela versão atual, ex.: `0.1.5`):
 
 ```powershell
-$tok = (Read-Host "Cole o Token do Open VSX e aperte Enter").Trim(); npx --yes ovsx publish ./medidortokens-<VERSAO>-agy2.6-fix.vsix -p $tok; Remove-Variable tok -ErrorAction SilentlyContinue
+Set-Location "<pasta-do-projeto>"; $tok = (Read-Host "Cole o Token do Open VSX e aperte Enter").Trim(); npx --yes ovsx publish ./medidortokens-<VERSAO>-agy2.6-fix.vsix -p $tok; Remove-Variable tok -ErrorAction SilentlyContinue
 ```
 
 7. **Higiene final:** limpe a área de transferência (`Set-Clipboard $null`) e remova variáveis temporárias de token caso tenha usado alguma.
